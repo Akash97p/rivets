@@ -12,10 +12,12 @@ target_include_directories({{.Name}} PUBLIC {{join .Includes " "}})
 
 add_executable({{.Name}} {{join .Executable.Sources " "}})
 
-target_include_directories({{.Name}} PRIVATE ../include ../external)
+target_include_directories({{.Name}} PRIVATE {{join .ExternalIncludes " "}})
 
 {{range .Libraries}}
 
 target_link_libraries({{$.Name}} PRIVATE {{.Name}})
 
 {{end}}
+
+

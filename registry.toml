@@ -1,0 +1,6 @@
+[[package]]
+name = "stb_image"
+version = "2.28"
+type = "header-only"
+source = { git = "https://github.com/nothings/stb", commit = "5c205738c191bcb0abc65c4febfa9bd25ff35234" }
+include = ["stb_image.h"]

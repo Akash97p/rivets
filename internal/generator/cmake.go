@@ -15,10 +15,11 @@ import (
 var cmakeTemplate string
 
 type CMakeProject struct {
-	Name       string
-	Standard   string
-	Executable ExecutableTarget
-	Libraries  []LibraryTarget
+	Name             string
+	Standard         string
+	Executable       ExecutableTarget
+	Libraries        []LibraryTarget
+	ExternalIncludes []string
 }
 
 type ExecutableTarget struct {
@@ -44,6 +45,16 @@ func Generate(layout *validator.ProjectLayout) (string, error) {
 	// normalize separators to forward slash for CMake
 	mainSrc = filepath.ToSlash(mainSrc)
 
+	// Build external includes list
+	var extIncludes []string
+	extIncludes = append(extIncludes, "../include")   // Default local include
+	extIncludes = append(extIncludes, "../external")  // Default external root
+	
+	for _, ext := range layout.External {
+		path := filepath.Join("..", ext)
+		extIncludes = append(extIncludes, filepath.ToSlash(path))
+	}
+
 	cmakeProj := CMakeProject{
 		Name:     layout.Config.Name,
 		Standard: std,
@@ -51,6 +62,7 @@ func Generate(layout *validator.ProjectLayout) (string, error) {
 			Name:    layout.Config.Name,
 			Sources: []string{mainSrc},
 		},
+		ExternalIncludes: extIncludes,
 	}
 
 	for _, lib := range layout.Libraries {

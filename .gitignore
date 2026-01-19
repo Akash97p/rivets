@@ -4,6 +4,7 @@
 AGENTS.md
 GEMINI.md
 PROJECT_PLAN.md
+docs/
 sandbox/
 testproject/
 
@@ -12,7 +13,7 @@ testproject/
 
 # Go artifacts
 bin/
-riv
+/riv
 *.exe
 *.test
 *.prof
