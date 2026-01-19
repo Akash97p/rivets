@@ -1,7 +1,6 @@
 # Rivets (riv)
 
-> **C++ for Humans.**  
-> A Zero-Config build system and project bootstrapper for C++ beginners.
+> **C++ for beginners.**
 
 <!-- TODO: Add badges -->
 <!-- ![Build Status](https://github.com/username/rivets/workflows/test/badge.svg) -->
@@ -15,7 +14,7 @@
 <!-- TODO: Add demo asciinema/gif here -->
 <!-- Example: A gif showing 'riv init mygame' followed by 'riv run' -->
 
-## 😤 The Problem
+## The Problem
 
 Learning C++ is hard enough. Setting up a project shouldn't be.
 Beginners often face a wall of frustration before writing a single line of code:
@@ -24,7 +23,7 @@ Beginners often face a wall of frustration before writing a single line of code:
 *   "Why is `CMakeLists.txt` syntax so confusing?"
 *   "It works on my machine but not my friend's."
 
-## 🛠️ The Solution
+## The Solution
 
 **Rivets is not a build system.** It is a *manager* for your build system.
 
@@ -32,7 +31,7 @@ Beginners often face a wall of frustration before writing a single line of code:
 *   **No magic:** We generate standard, readable CMake files. You can stop using Rivets at any time and keep your project.
 *   **Zero config:** `riv init` sets up everything. `riv run` just works.
 
-## ✨ Features
+## Features
 
 *   **`riv doctor`**: Automatically checks your system for compilers (Clang/GCC) and tools (CMake, Ninja).
 *   **`riv init`**: Creates a modern C++ project structure with separated source, include, and test directories.
@@ -40,7 +39,7 @@ Beginners often face a wall of frustration before writing a single line of code:
 *   **`riv run`**: Builds (if necessary) and executes your binary with argument forwarding.
 *   **Dependency Management**: (Coming Soon) Simple text-based dependency handling.
 
-## 📦 Installation
+## Installation
 
 ### Option 1: Go Install (Recommended)
 If you have Go installed:
@@ -58,7 +57,7 @@ go build -o riv ./cmd/riv
 
 *(Note: Pre-compiled binaries for Linux, macOS, and Windows are coming soon!)*
 
-## 🚀 Quick Start
+## Quick Start
 
 1.  **Check your environment:**
     ```bash
@@ -79,7 +78,7 @@ go build -o riv ./cmd/riv
     # 2 + 3 = 5
     ```
 
-## 📖 Commands Reference
+## Commands Reference
 
 | Command | Description | Example |
 | :--- | :--- | :--- |
@@ -88,7 +87,7 @@ go build -o riv ./cmd/riv
 | `riv build` | Generates CMake and compiles | `riv build -j 4` |
 | `riv run` | Builds and runs the executable | `riv run -- --flag` |
 
-## 📂 Project Structure
+## Project Structure
 
 Rivets enforces a "Convention over Configuration" structure. When you run `riv init`, you get:
 
@@ -111,7 +110,7 @@ myproject/
 *   **`lib/`**: Encourages modular code. Any folder in `lib/` is automatically compiled and linked to your main app.
 *   **`riv.toml`**: A readable alternative to complex build scripts.
 
-## 🧠 How It Works
+## How It Works
 
 When you run `riv build`:
 1.  **Scan:** Rivets looks at your folders (`src`, `lib`, `include`).
@@ -119,13 +118,13 @@ When you run `riv build`:
 3.  **Generate:** It creates a standard `.riv/CMakeLists.txt` file tailored to your files.
 4.  **Execute:** It invokes `cmake` to configure and build your project inside the hidden `.riv/` folder.
 
-## ⚖️ Philosophy
+## Philosophy
 
 1.  **No Build Scripts in Packages:** Security first. Downloading a library shouldn't run arbitrary code on your machine.
 2.  **No Lock-in:** The artifacts we generate are standard CMake. If you outgrow Rivets, you can take the generated CMake file and move on.
 3.  **Fail Loudly:** If your project structure is invalid, we tell you exactly why and how to fix it.
 
-## 🗺️ Roadmap
+## Roadmap
 
 *   [x] Basic Project Structure
 *   [x] CMake Generator
@@ -135,7 +134,7 @@ When you run `riv build`:
 *   [ ] macOS Support
 *   [ ] Test Runner Integration
 
-## ❓ FAQ
+## FAQ
 
 **Q: Why not just teach beginners CMake?**
 A: CMake is powerful but has a steep learning curve. Rivets acts as "training wheels," letting users write C++ immediately. They can learn CMake by inspecting the files Rivets generates.
@@ -149,19 +148,18 @@ A: Yes! Since we generate a standard `compile_commands.json` (via CMake), your I
 **Q: Where is my executable?**
 A: It's located in `.riv/build/<project_name>`. We keep the root directory clean.
 
-## 🤝 Contributing
+## Contributing
 
 We love contributions, especially from beginners!
 
 1.  Check [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions.
-2.  Read [AGENTS.md](AGENTS.md) to understand the architecture.
-3.  Open an issue to discuss your idea.
+2.  Open an issue to discuss your idea.
 
-## 📄 License
+## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 *   The Go team for an amazing standard library.
 *   The CMake team for the build system that powers the world.

@@ -3,6 +3,7 @@
 # Requested Ignores
 AGENTS.md
 GEMINI.md
+PROJECT_PLAN.md
 docs/
 sandbox/
 testproject/
@@ -23,6 +24,3 @@ riv
 ehthumbs.db
 Icon?
 Thumbs.db
-
-# AI Agent
-CONTRIBUTING.md
