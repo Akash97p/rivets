@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project({{.Name}} LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD {{.Standard}})
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+{{range .Libraries}}
+add_library({{.Name}} {{join .Sources " "}})
+target_include_directories({{.Name}} PUBLIC {{join .Includes " "}})
+{{end}}
+
+add_executable({{.Name}} {{join .Executable.Sources " "}})
+
+target_include_directories({{.Name}} PRIVATE ../include ../external)
+
+{{range .Libraries}}
+
+target_link_libraries({{$.Name}} PRIVATE {{.Name}})
+
+{{end}}
