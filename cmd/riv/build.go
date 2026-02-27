@@ -73,7 +73,7 @@ func runBuild(cmd *cobra.Command, args []string) error {
 
 	// 7. Build
 	fmt.Println("Building...")
-	if err := executor.Build(workDir, buildJobs); err != nil {
+	if err := executor.Build(workDir, buildJobs, verboseBuild); err != nil {
 		return err
 	}
 

@@ -58,9 +58,9 @@ func LoadRegistry(path string) (*Registry, error) {
 func Install(pkgName string, projectRoot string, reg *Registry) (*Package, error) {
 	// 1. Find package
 	var targetPkg *Package
-	for _, p := range reg.Packages {
-		if p.Name == pkgName {
-			targetPkg = &p
+	for i := range reg.Packages {
+		if reg.Packages[i].Name == pkgName {
+			targetPkg = &reg.Packages[i]
 			break
 		}
 	}
@@ -81,8 +81,8 @@ func Install(pkgName string, projectRoot string, reg *Registry) (*Package, error
 	// 3. Git Clone/Checkout
 	// For MVP: Check if .git exists. If not, clone. If yes, fetch. Then checkout commit.
 	fmt.Printf("Fetching %s from %s...\n", targetPkg.Name, targetPkg.Source.Git)
-	
-gitDir := filepath.Join(cacheDir, ".git")
+
+	gitDir := filepath.Join(cacheDir, ".git")
 	if _, err := os.Stat(gitDir); os.IsNotExist(err) {
 		// Clone
 		cmd := exec.Command("git", "clone", targetPkg.Source.Git, ".")
@@ -190,6 +190,8 @@ func copyFile(src, dst string) error {
 	}
 	defer destFile.Close()
 
-	_, err = io.Copy(destFile, sourceFile)
-	return err
+	if _, err = io.Copy(destFile, sourceFile); err != nil {
+		return err
+	}
+	return destFile.Sync()
 }

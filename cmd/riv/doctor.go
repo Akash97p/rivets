@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"os/exec"
 	"runtime"
@@ -51,7 +50,7 @@ func runDoctor(cmd *cobra.Command, args []string) {
 }
 
 func verifyCompiler(compiler *toolchain.Compiler) bool {
-	tempDir, err := ioutil.TempDir("", "riv-doctor-")
+	tempDir, err := os.MkdirTemp("", "riv-doctor-")
 	if err != nil {
 		return false
 	}
@@ -60,7 +59,7 @@ func verifyCompiler(compiler *toolchain.Compiler) bool {
 	cppSource := "\n#include <iostream>\nint main() {\n    std::cout << \"hello\" << std::endl;\n    return 0;\n}\n"
 	sourceFile := tempDir + "/main.cpp"
 	outputFile := tempDir + "/a.out"
-	if err := ioutil.WriteFile(sourceFile, []byte(cppSource), 0644); err != nil {
+	if err := os.WriteFile(sourceFile, []byte(cppSource), 0644); err != nil {
 		return false
 	}
 

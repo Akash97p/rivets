@@ -11,8 +11,8 @@ var rootCmd = &cobra.Command{
 	Use:   "riv",
 	Short: "riv is a C++ project bootstrapper",
 	Long:  `A fast and simple C++ project bootstrapper that helps you manage your C++ projects with ease.`,
-	Run: func(cmd *cobra.Command, args []string) {
-		// Do nothing
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return cmd.Help()
 	},
 }
 

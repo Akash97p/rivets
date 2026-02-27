@@ -22,8 +22,7 @@ func init() {
 }
 
 func runAdd(cmd *cobra.Command, args []string) error {
-
-pkgName := args[0]
+	pkgName := args[0]
 	workDir, err := os.Getwd()
 	if err != nil {
 		return err

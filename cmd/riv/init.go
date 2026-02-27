@@ -28,6 +28,14 @@ var initCmd = &cobra.Command{
 	RunE:  runInit,
 }
 
+var validStandards = map[string]bool{
+	"c++11": true,
+	"c++14": true,
+	"c++17": true,
+	"c++20": true,
+	"c++23": true,
+}
+
 func runInit(cmd *cobra.Command, args []string) error {
 	projectName := args[0]
 
@@ -36,9 +44,16 @@ func runInit(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("invalid project name '%s'. Name must contain only alphanumeric characters, hyphens, and underscores", projectName)
 	}
 
+	// 1b. Validate C++ standard
+	if !validStandards[flagStd] {
+		return fmt.Errorf("unsupported C++ standard '%s'. Valid options: c++11, c++14, c++17, c++20, c++23", flagStd)
+	}
+
 	// 2. Check if directory already exists
-	if _, err := os.Stat(projectName); !os.IsNotExist(err) {
+	if _, err := os.Stat(projectName); err == nil {
 		return fmt.Errorf("directory '%s' already exists. Please choose a different name or remove the existing directory", projectName)
+	} else if !os.IsNotExist(err) {
+		return fmt.Errorf("failed to check directory '%s': %w", projectName, err)
 	}
 
 	// 3. Generate project
@@ -70,9 +85,10 @@ func runInit(cmd *cobra.Command, args []string) error {
 	return nil
 }
 
+var projectNameRegex = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
+
 func isValidProjectName(name string) bool {
-	re := regexp.MustCompile(`^[a-zA-Z0-9_-]+$`) 
-	return re.MatchString(name)
+	return projectNameRegex.MatchString(name)
 }
 
 func initGit(path string) error {

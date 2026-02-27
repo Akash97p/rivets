@@ -98,24 +98,24 @@ func getCMakeVersion(path string) string {
 }
 
 func (c *Compiler) String() string {
-    if c == nil {
-        return "Not found"
-    }
-    var compilerType string
-    switch c.Type {
-    case CompilerClang:
-        compilerType = "clang++"
-    case CompilerGCC:
-        compilerType = "g++"
-    default:
-        compilerType = "unknown"
-    }
-    return compilerType + " " + c.Version
+	if c == nil {
+		return "Not found"
+	}
+	var compilerType string
+	switch c.Type {
+	case CompilerClang:
+		compilerType = "clang++"
+	case CompilerGCC:
+		compilerType = "g++"
+	default:
+		compilerType = "unknown"
+	}
+	return compilerType + " " + c.Version
 }
 
 func (c *CMake) String() string {
-    if c == nil {
-        return "Not found"
-    }
-    return "cmake " + c.Version
+	if c == nil {
+		return "Not found"
+	}
+	return "cmake " + c.Version
 }
