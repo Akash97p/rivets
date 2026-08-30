@@ -7,13 +7,14 @@ import (
 	"text/template"
 )
 
-// ProjectConfig holds the data needed for templates
 type ProjectConfig struct {
 	Name     string
 	Standard string
 }
 
-// Template Definitions
+type Options struct {
+	Minimal bool
+}
 
 var rivTomlTemplate = `name = "{{.Name}}"
 version = "0.1.0"
@@ -23,7 +24,7 @@ standard = "{{.Standard}}"
 warnings = "all"
 `
 
-var mainCppTemplate = `#include <iostream>
+var mainCppTemplateFull = `#include <iostream>
 #include "sample/sample.h"
 #include "utils/utils.h"
 
@@ -31,6 +32,14 @@ int main() {
     std::cout << "Hello from riv!\n";
     std::cout << "2 + 3 = " << add(2, 3) << "\n";
     print_utils_message();
+    return 0;
+}
+`
+
+var mainCppTemplateMinimal = `#include <iostream>
+
+int main() {
+    std::cout << "Hello from riv!\n";
     return 0;
 }
 `
@@ -56,72 +65,68 @@ inline void print_utils_message() {
 `
 
 var gitignoreTemplate = `.riv/
+compile_commands.json
 *.o
 *.a
 .vscode/
 .idea/
 `
 
-// FileEntry represents a file to be generated
+var clangFormatTemplate = `BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100
+`
+
 type FileEntry struct {
 	Path     string
 	Template string
 }
 
-// GenerateProject creates the project directory structure and files
 func GenerateProject(config ProjectConfig, rootPath string) error {
-	projectRoot := filepath.Join(rootPath, config.Name)
+	return GenerateProjectWithOptions(config, rootPath, Options{Minimal: false})
+}
 
-	// Define directory structure
+func GenerateProjectWithOptions(config ProjectConfig, rootPath string, opts Options) error {
+	projectRoot := filepath.Join(rootPath, config.Name)
 	dirs := []string{
 		filepath.Join(projectRoot, "src"),
-		filepath.Join(projectRoot, "lib", "sample", "include", "sample"),
-		filepath.Join(projectRoot, "lib", "sample", "src"),
-		filepath.Join(projectRoot, "include", "utils"),
 	}
-
-	// Create directories
+	if !opts.Minimal {
+		dirs = append(dirs,
+			filepath.Join(projectRoot, "lib", "sample", "include", "sample"),
+			filepath.Join(projectRoot, "lib", "sample", "src"),
+			filepath.Join(projectRoot, "include", "utils"),
+		)
+	} else {
+		dirs = append(dirs, filepath.Join(projectRoot, "include"))
+	}
 	for _, dir := range dirs {
 		if err := os.MkdirAll(dir, 0755); err != nil {
 			return fmt.Errorf("failed to create directory %s: %w", dir, err)
 		}
 	}
-
-	// Define files to create
-	files := []FileEntry{
-		{
-			Path:     filepath.Join(projectRoot, "riv.toml"),
-			Template: rivTomlTemplate,
-		},
-		{
-			Path:     filepath.Join(projectRoot, "src", "main.cpp"),
-			Template: mainCppTemplate,
-		},
-		{
-			Path:     filepath.Join(projectRoot, "lib", "sample", "include", "sample", "sample.h"),
-			Template: sampleHeaderTemplate,
-		},
-		{
-			Path:     filepath.Join(projectRoot, "lib", "sample", "src", "sample.cpp"),
-			Template: sampleCppTemplate,
-		},
-		{
-			Path:     filepath.Join(projectRoot, "include", "utils", "utils.h"),
-			Template: utilsHeaderTemplate,
-		},
-		{
-			Path:     filepath.Join(projectRoot, ".gitignore"),
-			Template: gitignoreTemplate,
-		},
+	mainTpl := mainCppTemplateFull
+	if opts.Minimal {
+		mainTpl = mainCppTemplateMinimal
 	}
-
-	// Generate files
+	files := []FileEntry{
+		{Path: filepath.Join(projectRoot, "riv.toml"), Template: rivTomlTemplate},
+		{Path: filepath.Join(projectRoot, "src", "main.cpp"), Template: mainTpl},
+		{Path: filepath.Join(projectRoot, ".gitignore"), Template: gitignoreTemplate},
+		{Path: filepath.Join(projectRoot, ".clang-format"), Template: clangFormatTemplate},
+	}
+	if !opts.Minimal {
+		files = append(files,
+			FileEntry{Path: filepath.Join(projectRoot, "lib", "sample", "include", "sample", "sample.h"), Template: sampleHeaderTemplate},
+			FileEntry{Path: filepath.Join(projectRoot, "lib", "sample", "src", "sample.cpp"), Template: sampleCppTemplate},
+			FileEntry{Path: filepath.Join(projectRoot, "include", "utils", "utils.h"), Template: utilsHeaderTemplate},
+		)
+	}
 	for _, file := range files {
 		if err := writeTemplate(file.Path, file.Template, config); err != nil {
 			return fmt.Errorf("failed to write file %s: %w", file.Path, err)
 		}
 	}
-
 	return nil
 }
 
@@ -130,16 +135,13 @@ func writeTemplate(path string, tmplContent string, data interface{}) error {
 	if err != nil {
 		return fmt.Errorf("failed to parse template: %w", err)
 	}
-
 	f, err := os.Create(path)
 	if err != nil {
 		return fmt.Errorf("failed to create file: %w", err)
 	}
 	defer f.Close()
-
 	if err := t.Execute(f, data); err != nil {
 		return fmt.Errorf("failed to execute template: %w", err)
 	}
-
 	return nil
 }

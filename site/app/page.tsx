@@ -72,7 +72,7 @@ export default function Page() {
             <a href="#features" className="hover:text-foreground">Features</a>
             <a href="#how" className="hover:text-foreground">How it works</a>
             <a href="#structure" className="hover:text-foreground">Structure</a>
-            <a href="#docs" className="hover:text-foreground">Docs</a>
+            <a href="/docs" className="hover:text-foreground">Docs</a>
           </nav>
           <div className="flex items-center gap-2">
             <a
