@@ -111,7 +111,6 @@ export default function Page() {
               The friendly
               <span className="relative inline-block px-2">
                 <span className="relative z-10 bg-gradient-to-r from-violet-600 to-cyan-600 bg-clip-text text-transparent dark:from-violet-400 dark:to-cyan-400">C++ bootstrapper</span>
-                <span className="absolute inset-x-1 bottom-1 h-3 bg-violet-100 -z-0 hidden sm:block" />
               </span>
               <br />
               you’ve been waiting for.
