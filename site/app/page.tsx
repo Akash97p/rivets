@@ -125,7 +125,7 @@ export default function Page() {
                   <Sparkles className="h-4 w-4" /> riv init in 30s
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full bg-white">
+              <Button asChild variant="outline" size="lg" className="rounded-full bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900 border-zinc-200 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 dark:border-zinc-200">
                 <a href="https://github.com/Akash97p/rivets" target="_blank">
                   <Github className="h-4 w-4" /> View source
                 </a>
@@ -506,9 +506,9 @@ int main() {
             </div>
 
             <Card className="overflow-hidden rounded-2xl bg-white text-zinc-900">
-              <CardHeader className="border-b bg-muted">
-                <CardTitle className="text-sm flex items-center gap-2"><BookOpen className="h-4 w-4" /> What you get</CardTitle>
-                <CardDescription>Beginner-friendly defaults, pro-ready output.</CardDescription>
+              <CardHeader className="border-b bg-zinc-50">
+                <CardTitle className="text-sm flex items-center gap-2 text-zinc-900"><BookOpen className="h-4 w-4" /> What you get</CardTitle>
+                <CardDescription className="text-zinc-600">Beginner-friendly defaults, pro-ready output.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 p-5 text-sm leading-6">
                 <div className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 text-emerald-600" /><span><strong>Secure</strong> — no build scripts in packages, ever.</span></div>
@@ -522,8 +522,8 @@ int main() {
                   <div>standard = &quot;17&quot;</div>
                 </div>
                 <div className="flex gap-2">
-                  <Button asChild className="flex-1 rounded-full"><a href="https://github.com/Akash97p/rivets#readme" target="_blank">Read the README</a></Button>
-                  <Button asChild variant="outline" className="flex-1 rounded-full bg-white"><a href="https://github.com/Akash97p/rivets/issues" target="_blank">Good first issues</a></Button>
+                  <Button asChild className="flex-1 rounded-full bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800"><a href="https://github.com/Akash97p/rivets#readme" target="_blank">Read the README</a></Button>
+                  <Button asChild variant="outline" className="flex-1 rounded-full bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-900 border-zinc-200 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 dark:border-zinc-200"><a href="https://github.com/Akash97p/rivets/issues" target="_blank">Good first issues</a></Button>
                 </div>
               </CardContent>
             </Card>
