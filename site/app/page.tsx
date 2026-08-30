@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const prefix = process.env.NODE_ENV === "production" ? "/rivets" : ""
 
@@ -55,33 +56,34 @@ export default function Page() {
   const installCmd = tab === "go" ? "go install github.com/Akash97p/rivets/cmd/riv@latest" : "git clone https://github.com/Akash97p/rivets.git && cd rivets && go build -o riv ./cmd/riv"
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* NAV */}
-      <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="#" className="flex items-center gap-2.5">
-            <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-zinc-200">
+            <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-zinc-200 dark:ring-zinc-800">
               <img src={`${prefix}/branding/logo.png`} alt="Rivets logo" className="h-8 w-8 object-contain" />
               <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500 border-2 border-white" />
             </span>
-            <span className="text-[15px] font-semibold tracking-tight">rivets</span>
+            <span className="text-[15px] font-semibold tracking-tight text-foreground">rivets</span>
             <Badge variant="secondary" className="hidden sm:inline-flex ml-1 rounded-full px-2 py-0 text-[10px] font-medium tracking-wide">v0.1 • early</Badge>
           </Link>
-          <nav className="hidden md:flex items-center gap-6 text-sm text-zinc-600">
-            <a href="#features" className="hover:text-zinc-900">Features</a>
-            <a href="#how" className="hover:text-zinc-900">How it works</a>
-            <a href="#structure" className="hover:text-zinc-900">Structure</a>
-            <a href="#docs" className="hover:text-zinc-900">Docs</a>
+          <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
+            <a href="#features" className="hover:text-foreground">Features</a>
+            <a href="#how" className="hover:text-foreground">How it works</a>
+            <a href="#structure" className="hover:text-foreground">Structure</a>
+            <a href="#docs" className="hover:text-foreground">Docs</a>
           </nav>
           <div className="flex items-center gap-2">
             <a
               href="https://github.com/Akash97p/rivets"
               target="_blank"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium hover:bg-zinc-50"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground"
             >
               <Github className="h-3.5 w-3.5" /> GitHub
               <span className="hidden lg:inline-flex items-center gap-1 ml-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">★ Star</span>
             </a>
+            <ThemeToggle />
             <Button asChild size="sm" className="rounded-full h-8">
               <a href="#quickstart">
                 Get started <ArrowRight className="h-3.5 w-3.5" />
@@ -93,29 +95,29 @@ export default function Page() {
 
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-[0.04]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-50 via-transparent to-transparent" />
-        <div className="absolute -top-28 left-1/2 h-[420px] w-[880px] -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-200 via-cyan-200 to-emerald-200 opacity-30 blur-[80px]" />
+        <div className="absolute inset-0 bg-grid opacity-[0.04] dark:opacity-[0.08]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-50 via-transparent to-transparent dark:from-zinc-900/40 dark:via-transparent dark:to-transparent" />
+        <div className="absolute -top-28 left-1/2 h-[420px] w-[880px] -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-200 via-cyan-200 to-emerald-200 opacity-30 blur-[80px] dark:opacity-20 dark:from-violet-900/30 dark:via-cyan-900/20 dark:to-emerald-900/20" />
 
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-[1.05fr_0.95fr] md:items-center lg:py-20">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border bg-white px-2.5 py-1 text-xs shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border bg-card px-2.5 py-1 text-xs shadow-sm">
               <span className="inline-flex h-5 items-center rounded-full bg-zinc-900 px-2 text-[10px] font-semibold tracking-widest text-white">NEW</span>
-              <span className="text-zinc-600">C++ for beginners — without CMake pain</span>
-              <ChevronRight className="h-3 w-3 text-zinc-400" />
+              <span className="text-muted-foreground">C++ for beginners — without CMake pain</span>
+              <ChevronRight className="h-3 w-3 text-muted-foreground/60" />
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-[48px] lg:leading-[1.05]">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[48px] lg:leading-[1.05]">
               The friendly
               <span className="relative inline-block px-2">
-                <span className="relative z-10 bg-gradient-to-r from-violet-600 to-cyan-600 bg-clip-text text-transparent">C++ bootstrapper</span>
+                <span className="relative z-10 bg-gradient-to-r from-violet-600 to-cyan-600 bg-clip-text text-transparent dark:from-violet-400 dark:to-cyan-400">C++ bootstrapper</span>
                 <span className="absolute inset-x-1 bottom-1 h-3 bg-violet-100 -z-0 hidden sm:block" />
               </span>
               <br />
               you’ve been waiting for.
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-7 text-zinc-600 sm:text-base">
-              <strong className="font-semibold text-zinc-900">Rivets</strong> handles the first 30 minutes of setting up a C++ project so you can focus on writing code, not fighting <code className="rounded bg-zinc-900 px-1.5 py-0.5 text-xs text-white">CMakeLists.txt</code>. Wraps CMake + Clang/GCC in a modern, forgiving CLI.
+            <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted-foreground sm:text-base">
+              <strong className="font-semibold text-foreground">Rivets</strong> handles the first 30 minutes of setting up a C++ project so you can focus on writing code, not fighting <code className="rounded bg-zinc-900 px-1.5 py-0.5 text-xs text-white dark:bg-zinc-800">CMakeLists.txt</code>. Wraps CMake + Clang/GCC in a modern, forgiving CLI.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -136,13 +138,13 @@ export default function Page() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1 text-zinc-600">
+              <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-muted-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> No build scripts in packages
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1 text-zinc-600">
+              <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-muted-foreground">
                 <Layers className="h-3.5 w-3.5 text-violet-600" /> Standard CMake eject
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border bg-white px-2.5 py-1 text-zinc-600">
+              <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-muted-foreground">
                 <Zap className="h-3.5 w-3.5 text-amber-600" /> Zero config
               </span>
             </div>
@@ -154,9 +156,9 @@ export default function Page() {
                 { k: "Commands", v: "4" },
                 { k: "Lock-in", v: "0" },
               ].map((s) => (
-                <div key={s.k} className="rounded-xl border bg-zinc-50 p-3">
-                  <div className="text-base font-bold tracking-tight text-zinc-900">{s.v}</div>
-                  <div className="text-[11px] font-medium uppercase tracking-widest text-zinc-500">{s.k}</div>
+                <div key={s.k} className="rounded-xl border bg-card p-3">
+                  <div className="text-base font-bold tracking-tight text-foreground">{s.v}</div>
+                  <div className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">{s.k}</div>
                 </div>
               ))}
             </div>
@@ -220,13 +222,13 @@ export default function Page() {
             </div>
 
             {/* floating card */}
-            <div className="absolute -bottom-4 -left-4 hidden rounded-xl border bg-white p-3 shadow-xl sm:flex items-center gap-3">
+            <div className="absolute -bottom-4 -left-4 hidden rounded-xl border bg-card p-3 shadow-xl sm:flex items-center gap-3 dark:shadow-zinc-900/30">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-white">
                 <FileCode2 className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-xs font-semibold">Standard CMake out</div>
-                <div className="text-xs text-zinc-500">Keep the generated file and eject anytime</div>
+                <div className="text-xs font-semibold text-foreground">Standard CMake out</div>
+                <div className="text-xs text-muted-foreground">Keep the generated file and eject anytime</div>
               </div>
             </div>
           </div>
@@ -234,13 +236,13 @@ export default function Page() {
       </section>
 
       {/* BADGE STRIP / TRUST */}
-      <section className="border-y bg-zinc-50/70">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 text-xs text-zinc-600">
-          <span className="font-medium uppercase tracking-widest text-zinc-500">Trusted workflow</span>
+      <section className="border-y bg-muted/40">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 text-xs text-muted-foreground">
+          <span className="font-medium uppercase tracking-widest text-muted-foreground">Trusted workflow</span>
           <span className="inline-flex items-center gap-2"><Cpu className="h-3.5 w-3.5" /> Clang / GCC auto-detected</span>
           <span className="inline-flex items-center gap-2"><GitBranch className="h-3.5 w-3.5" /> CMake • Ninja</span>
           <span className="inline-flex items-center gap-2"><BookOpen className="h-3.5 w-3.5" /> compile_commands.json for IDE</span>
-          <a href="https://github.com/Akash97p/rivets" className="inline-flex items-center gap-1 text-zinc-900 hover:underline">Docs on GitHub <ExternalLink className="h-3 w-3" /></a>
+          <a href="https://github.com/Akash97p/rivets" className="inline-flex items-center gap-1 text-foreground hover:underline">Docs on GitHub <ExternalLink className="h-3 w-3" /></a>
         </div>
       </section>
 
@@ -248,8 +250,8 @@ export default function Page() {
       <section id="features" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <Badge variant="secondary" className="rounded-full">Why Rivets</Badge>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Focus on C++. Not on build scripts.</h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-600 sm:text-[15px]">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Focus on C++. Not on build scripts.</h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-[15px]">
             Four commands handle the whole lifecycle — from doctor to run — with a layout that scales from hello-world to small game engines.
           </p>
         </div>
@@ -293,7 +295,7 @@ export default function Page() {
               accent: "bg-rose-500",
             },
           ].map((f) => (
-            <Card key={f.title} className="group relative overflow-hidden rounded-2xl border-zinc-200 transition hover:shadow-lg hover:-translate-y-0.5">
+            <Card key={f.title} className="group relative overflow-hidden rounded-2xl transition hover:shadow-lg hover:-translate-y-0.5">
               <div className={`absolute left-0 top-0 h-1 w-full ${f.accent} opacity-90`} />
               <CardHeader className="pb-3">
                 <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${f.accent} text-white shadow`}>
@@ -308,16 +310,16 @@ export default function Page() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how" className="border-y bg-zinc-50">
+      <section id="how" className="border-y bg-muted/30">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
               <Badge className="rounded-full bg-zinc-900">How it works</Badge>
               <h2 className="mt-3 text-3xl font-bold tracking-tight">Four steps. Transparent every time.</h2>
-              <p className="mt-3 text-sm leading-6 text-zinc-600">No hidden state. Everything lands in <code className="rounded bg-white border px-1 py-0.5 text-xs">.riv/</code> so your root stays clean.</p>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">No hidden state. Everything lands in <code className="rounded bg-white border px-1 py-0.5 text-xs">.riv/</code> so your root stays clean.</p>
             </div>
             <div className="text-sm text-zinc-500 max-w-sm">
-              Your IDE gets <span className="font-medium text-zinc-900">compile_commands.json</span> for full IntelliSense in VS Code / CLion — no extra config.
+              Your IDE gets <span className="font-medium text-foreground">compile_commands.json</span> for full IntelliSense in VS Code / CLion — no extra config.
             </div>
           </div>
 
@@ -329,10 +331,10 @@ export default function Page() {
               { n: "03", t: "Generate", d: "Render CMakeLists.txt.tmpl into .riv/", icon: FileCode2 },
               { n: "04", t: "Execute", d: "cmake -S .riv -B .riv/build → build", icon: Hammer },
             ].map((s) => (
-              <div key={s.n} className="relative rounded-2xl border bg-white p-5 shadow-sm">
+              <div key={s.n} className="relative rounded-2xl border bg-card p-5 shadow-sm">
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-900 text-[11px] font-bold text-white">{s.n}</div>
-                <div className="mt-3 flex items-center gap-2 text-sm font-semibold"><s.icon className="h-4 w-4 text-zinc-500" /> {s.t}</div>
-                <p className="mt-1 text-sm leading-6 text-zinc-600">{s.d}</p>
+                <div className="mt-3 flex items-center gap-2 text-sm font-semibold"><s.icon className="h-4 w-4 text-muted-foreground" /> {s.t}</div>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{s.d}</p>
               </div>
             ))}
           </div>
@@ -350,13 +352,13 @@ standard = "17"`}
             </Card>
             <Card className="rounded-2xl">
               <CardHeader className="pb-2"><CardTitle className="text-sm">Allowed auto-link</CardTitle></CardHeader>
-              <CardContent className="text-sm leading-6 text-zinc-600">
+              <CardContent className="text-sm leading-6 text-muted-foreground">
                 Any folder in <code className="rounded bg-zinc-100 px-1">lib/</code> with <code className="rounded bg-zinc-100 px-1">src/</code> + <code className="rounded bg-zinc-100 px-1">include/&lt;name&gt;</code> becomes a static lib and is linked automatically.
               </CardContent>
             </Card>
             <Card className="rounded-2xl">
               <CardHeader className="pb-2"><CardTitle className="text-sm">Binary output</CardTitle></CardHeader>
-              <CardContent className="text-sm leading-6 text-zinc-600">
+              <CardContent className="text-sm leading-6 text-muted-foreground">
                 Your executable is at <code className="rounded bg-zinc-100 px-1">.riv/build/&lt;name&gt;</code>. Root stays clean; build artifacts are gitignored.
               </CardContent>
             </Card>
@@ -370,7 +372,7 @@ standard = "17"`}
           <div>
             <Badge variant="secondary" className="rounded-full">Convention over configuration</Badge>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">A layout that scales with you.</h2>
-            <p className="mt-3 text-sm leading-6 text-zinc-600">Opinionated, minimal, and familiar to any C++ dev. Start small — grow without restructuring.</p>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">Opinionated, minimal, and familiar to any C++ dev. Start small — grow without restructuring.</p>
 
             <div className="mt-6 rounded-2xl border bg-zinc-950 p-4 font-mono text-xs leading-6 text-zinc-200">
               <div className="text-zinc-500"># after riv init myapp</div>
@@ -388,19 +390,19 @@ standard = "17"`}
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-3 text-center text-xs">
-              <div className="rounded-xl border bg-zinc-50 p-3"><div className="font-semibold">src/</div><div className="text-zinc-500">app logic</div></div>
-              <div className="rounded-xl border bg-zinc-50 p-3"><div className="font-semibold">lib/</div><div className="text-zinc-500">modules</div></div>
-              <div className="rounded-xl border bg-zinc-50 p-3"><div className="font-semibold">riv.toml</div><div className="text-zinc-500">manifest</div></div>
+              <div className="rounded-xl border bg-card p-3"><div className="font-semibold text-foreground">src/</div><div className="text-muted-foreground">app logic</div></div>
+              <div className="rounded-xl border bg-card p-3"><div className="font-semibold text-foreground">lib/</div><div className="text-muted-foreground">modules</div></div>
+              <div className="rounded-xl border bg-card p-3"><div className="font-semibold text-foreground">riv.toml</div><div className="text-muted-foreground">manifest</div></div>
             </div>
           </div>
 
           <div className="space-y-4">
             <Card className="overflow-hidden rounded-2xl">
-              <CardHeader className="border-b bg-zinc-50 py-3">
+              <CardHeader className="border-b bg-muted py-3">
                 <CardTitle className="text-sm flex items-center gap-2"><FileCode2 className="h-4 w-4" /> src/main.cpp</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
-                <pre className="overflow-x-auto bg-white p-4 text-xs leading-6">
+                <pre className="overflow-x-auto bg-card p-4 text-xs leading-6">
 {`#include <iostream>
 
 int add(int a, int b) { return a + b; }
@@ -415,7 +417,7 @@ int main() {
             </Card>
 
             <Card className="overflow-hidden rounded-2xl">
-              <CardHeader className="border-b bg-zinc-50 py-3">
+              <CardHeader className="border-b bg-muted py-3">
                 <CardTitle className="text-sm flex items-center gap-2"><Terminal className="h-4 w-4" /> Daily flow</CardTitle>
               </CardHeader>
               <CardContent className="p-4 text-sm leading-7">
@@ -426,7 +428,7 @@ int main() {
                   <div className="text-zinc-500">— forwards args to your binary</div>
                 </div>
                 <Separator className="my-3" />
-                <div className="text-xs text-zinc-600">Supports <code className="rounded bg-zinc-100 px-1">compile_commands.json</code> for VS Code & CLion IntelliSense out of the box.</div>
+                <div className="text-xs text-muted-foreground">Supports <code className="rounded bg-zinc-100 px-1">compile_commands.json</code> for VS Code & CLion IntelliSense out of the box.</div>
               </CardContent>
             </Card>
           </div>
@@ -435,9 +437,9 @@ int main() {
         {/* Commands */}
         <div className="mt-10">
           <h3 className="text-base font-semibold">Commands reference</h3>
-          <p className="mt-1 text-sm text-zinc-600">Four commands. No flags to memorize.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Four commands. No flags to memorize.</p>
           <div className="mt-4 overflow-hidden rounded-2xl border">
-            <div className="grid grid-cols-12 gap-2 bg-zinc-50 px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-zinc-500">
+            <div className="grid grid-cols-12 gap-2 bg-muted px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
               <div className="col-span-3">Command</div>
               <div className="col-span-5">What it does</div>
               <div className="col-span-4">Example</div>
@@ -450,8 +452,8 @@ int main() {
             ].map((r) => (
               <div key={r.c} className="grid grid-cols-12 gap-2 border-t px-4 py-3 text-sm">
                 <div className="col-span-3 font-mono text-xs font-semibold">{r.c}</div>
-                <div className="col-span-5 text-zinc-600">{r.d}</div>
-                <div className="col-span-4 font-mono text-xs text-zinc-700">{r.e}</div>
+                <div className="col-span-5 text-muted-foreground">{r.d}</div>
+                <div className="col-span-4 font-mono text-xs text-muted-foreground">{r.e}</div>
               </div>
             ))}
           </div>
@@ -505,7 +507,7 @@ int main() {
             </div>
 
             <Card className="overflow-hidden rounded-2xl bg-white text-zinc-900">
-              <CardHeader className="border-b bg-zinc-50">
+              <CardHeader className="border-b bg-muted">
                 <CardTitle className="text-sm flex items-center gap-2"><BookOpen className="h-4 w-4" /> What you get</CardTitle>
                 <CardDescription>Beginner-friendly defaults, pro-ready output.</CardDescription>
               </CardHeader>
@@ -538,7 +540,7 @@ int main() {
             { title: "No lock-in", desc: "Generated CMake is yours. Outgrow Rivets? Take it with you, no migration.", icon: GitBranch },
             { title: "Fail loudly", desc: "Invalid layout → precise error + fix hint. No silent breakage.", icon: Sparkles },
           ].map((c) => (
-            <Card key={c.title} className="rounded-2xl border-zinc-200">
+            <Card key={c.title} className="rounded-2xl border">
               <CardHeader>
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-white"><c.icon className="h-4 w-4" /></div>
                 <CardTitle className="pt-3 text-sm">{c.title}</CardTitle>
@@ -564,9 +566,9 @@ int main() {
                 { label: "Test runner integration", done: false },
                 { label: "Dependency management — deferred by design", done: false, note: "intentionally not now" },
               ].map((r) => (
-                <div key={r.label} className="flex items-center gap-3 rounded-lg border bg-zinc-50 px-3 py-2">
-                  <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${r.done ? "bg-emerald-500 text-white" : "bg-zinc-200 text-zinc-600"}`}>{r.done ? "✓" : "○"}</span>
-                  <span className={r.done ? "text-zinc-900" : "text-zinc-600"}>{r.label}</span>
+                <div key={r.label} className="flex items-center gap-3 rounded-lg border bg-muted px-3 py-2">
+                  <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${r.done ? "bg-emerald-500 text-white" : "bg-zinc-200 text-muted-foreground"}`}>{r.done ? "✓" : "○"}</span>
+                  <span className={r.done ? "text-foreground" : "text-muted-foreground"}>{r.label}</span>
                   {r.note && <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-800">{r.note}</span>}
                 </div>
               ))}
@@ -592,13 +594,13 @@ int main() {
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm">Acknowledgments</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm leading-6 text-zinc-600">
+              <CardContent className="text-sm leading-6 text-muted-foreground">
                 Go team for the stdlib. CMake, Clang & GCC for powering C++. And you — for giving Rivets a try.
                 <div className="mt-3 flex items-center gap-2 text-xs">
-                  <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-zinc-200">
+                  <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-zinc-200 dark:ring-zinc-800">
                     <img src={`${prefix}/branding/logo.png`} alt="Rivets logo" className="h-6 w-6 object-contain" />
                   </span>
-                  <span>The rivet-shaped <strong className="text-zinc-900">R</strong> is Rivets’ mark — see <code className="rounded bg-zinc-100 px-1">assets/branding</code>.</span>
+                  <span>The rivet-shaped <strong className="text-foreground">R</strong> is Rivets’ mark — see <code className="rounded bg-zinc-100 px-1">assets/branding</code>.</span>
                 </div>
               </CardContent>
             </Card>
@@ -633,17 +635,17 @@ int main() {
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-zinc-200">
+              <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-zinc-200 dark:ring-zinc-800">
                 <img src={`${prefix}/branding/logo.png`} alt="Rivets logo" className="h-7 w-7 object-contain" />
               </span>
-              <span className="text-sm font-semibold">rivets</span>
-              <span className="text-xs text-zinc-500">© 2026 AKASH P • MIT</span>
+              <span className="text-sm font-semibold text-foreground">rivets</span>
+              <span className="text-xs text-muted-foreground">© 2026 AKASH P • MIT</span>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600">
-              <a href="https://github.com/Akash97p/rivets" className="hover:text-zinc-900">GitHub</a>
-              <a href="https://github.com/Akash97p/rivets/blob/main/LICENSE" className="hover:text-zinc-900">License</a>
-              <a href="https://github.com/Akash97p/rivets/issues" className="hover:text-zinc-900">Issues</a>
-              <a href="#quickstart" className="hover:text-zinc-900">Get started</a>
+            <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+              <a href="https://github.com/Akash97p/rivets" className="hover:text-foreground">GitHub</a>
+              <a href="https://github.com/Akash97p/rivets/blob/main/LICENSE" className="hover:text-foreground">License</a>
+              <a href="https://github.com/Akash97p/rivets/issues" className="hover:text-foreground">Issues</a>
+              <a href="#quickstart" className="hover:text-foreground">Get started</a>
               <span className="inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px]">Built with Next.js + shadcn/ui</span>
             </div>
           </div>
