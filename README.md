@@ -57,12 +57,16 @@ Learning C++ is hard enough. Setting up a project shouldn't be.
 
 ## Features
 
-- **🩺 `riv doctor`** — Detects `clang++`/`g++`, `cmake`, `ninja` and tells you exactly what's missing.
-- **📦 `riv init`** — Scaffolds a modern C++ project (`riv.toml`, `src/main.cpp`, `lib/`, `include/`).
-- **🔨 `riv build`** — Scans your folders, validates layout, generates ` .riv/CMakeLists.txt`, invokes CMake.
-- **▶️ `riv run`** — Builds if needed and runs your binary with full argument forwarding.
+- **🩺 `riv doctor`** — Detects `clang++`/`g++`/`MSVC`, `cmake`, `ninja` with `--json` and fix hints.
+- **📦 `riv init` / `riv new`** — Scaffolds `riv.toml`, `src/main.cpp`, `lib/`, `include/` with `--template full|minimal|lib` and `.clang-format`.
+- **🔨 `riv build`** — Validates, generates `.riv/CMakeLists.txt`, invokes CMake with `--release`/`--debug`/`-j`/`-v`; symlinks `compile_commands.json` to root.
+- **▶️ `riv run`** — Builds if needed and runs with arg forwarding; `--watch` for auto-rebuild.
+- **✨ `riv fmt` / `riv check` / `riv test`** — Format, lint (`clang-tidy`), and test (`ctest`) integration.
+- **📦 `riv add`/`remove`/`list`/`search` + `riv info`** — Curated local registry (no network build scripts) + project inspector.
+- **🧹 `riv clean`** — Removes `.riv/build` cleanly.
 - **🔒 No build scripts in packages** — Downloading a lib never runs arbitrary code.
 - **📤 Eject anytime** — Keep the generated CMake and walk away.
+- **🌓 Dark/Light themed docs** — System-aware theme toggle on the site (`site/components/theme-*.tsx`).
 
 > **Dependency Management** is on the roadmap but intentionally deferred — see [Roadmap](#roadmap).
 
@@ -121,12 +125,22 @@ Edit `src/main.cpp` and run `riv run` again — incremental builds just work.
 
 | Command | What it does | Example |
 | :--- | :--- | :--- |
-| `riv doctor` | Validates toolchain | `riv doctor` |
-| `riv init <name>` | Creates a new project folder | `riv init game_engine` |
-| `riv build` | Generates CMake and compiles | `riv build -j 4` |
-| `riv run` | Builds and runs the executable | `riv run -- --flag` |
+| `riv doctor [--json]` | Validates toolchain (clang++/g++/MSVC, cmake, ninja) with hints | `riv doctor --json` |
+| `riv init <name> [--template full\|minimal\|lib] [--minimal] [--no-git]` | Scaffolds a project (also `riv new`) | `riv init myapp --template minimal` |
+| `riv build [--release\|--debug] [--clean] [-j N] [-v]` | Generates CMake and compiles | `riv build --release -j 8 -v` |
+| `riv run [--release] [--watch] [--no-build] [-- <args>]` | Builds (if needed) and runs, with watch mode | `riv run --watch -- --flag` |
+| `riv clean` | Removes `.riv/build` (keeps config) | `riv clean` |
+| `riv fmt [--check]` | Formats with `clang-format` | `riv fmt --check` |
+| `riv check` | Validates layout + runs `clang-tidy` if available | `riv check` |
+| `riv info [--json]` | Shows project info from `riv.toml` | `riv info --json` |
+| `riv add <lib>` | Adds a curated lib from `registry.toml` / local registry | `riv add stb_image` |
+| `riv remove <lib>` | Removes a lib from `lib/` / `include/` | `riv remove stb_image` |
+| `riv list` | Lists installed local libs | `riv list` |
+| `riv search <query>` | Searches the curated registry | `riv search image` |
+| `riv test` | Runs `ctest` via CMake (`riv test -- --verbose`) | `riv test` |
+| `completion [bash\|zsh\|fish]` | Generates shell completion | `riv completion bash` |
 
-Run `riv <command> --help` for flags.
+Run `riv <command> --help` for flags. Version: `riv --version` (`v0.1.0-dev`).
 
 ## Project Structure
 
@@ -182,28 +196,35 @@ Your IDE gets `compile_commands.json` for free — VS Code / CLion IntelliSense 
 
 ## Roadmap
 
-- [x] Project scaffolding (`riv init`)
-- [x] CMake generator
-- [x] Build & Run
-- [x] Toolchain doctor
-- [ ] Native Windows support
-- [ ] Native macOS support
-- [ ] Test runner integration
-- [ ] **Dependency management** — deferred by design (see [#roadmap](./PROJECT_PLAN.md))
+- [x] Project scaffolding (`riv init` / `riv new` with `--template`)
+- [x] CMake generator (with `.clang-format`, `compile_commands.json` symlink)
+- [x] Build & Run (`--release`/`--debug`/`--clean`/`-j`/`-v`, `--watch`)
+- [x] Toolchain doctor (`--json`, MSVC/clang/g++ gates)
+- [x] Code quality (`riv fmt`, `riv check`, `riv test`)
+- [x] Local lib registry (`add`/`remove`/`list`/`search`, `riv info`)
+- [x] Docs wiki at `/docs` (Next.js + shadcn/ui + GitHub Pages)
+- [ ] Native Windows & macOS support
+- [ ] **Dependency management** — deferred by design (curated `stb_image` only, see [`registry.toml`](./registry.toml))
 
 See [`PROJECT_PLAN.md`](./PROJECT_PLAN.md) and [`docs/specs/`](./docs/specs) for the full spec.
 
 ## Documentation
 
-Full docs live at **https://akash97p.github.io/rivets/** — built with Next.js + shadcn/ui and deployed via GitHub Pages.
+Full docs live at **https://akash97p.github.io/rivets/** — built with Next.js 15 + shadcn/ui and deployed via GitHub Pages.
+
+- **Site:** `https://akash97p.github.io/rivets/` — landing + features
+- **Wiki:** `https://akash97p.github.io/rivets/docs/` — beginner-friendly wiki (Getting Started, Core Concepts, all Commands, Guides, Troubleshooting)
+- **Wrong URL → 404:** `https://akash97p.github.io/docs` is missing the `/rivets` prefix — use the links above.
+
+> Pages is deployed via `.github/workflows/pages.yml` (`output: 'export'` + `basePath: '/rivets'`). If you see “There isn’t a GitHub Pages site here”, ensure **Settings → Pages → Source: GitHub Actions** is selected — the latest run at [`actions/runs`](https://github.com/Akash97p/rivets/actions) should be green.
 
 Local preview:
 
 ```bash
 cd site
 npm install
-npm run dev        # http://localhost:3000/rivets
-npm run build      # static export to out/
+npm run dev        # http://localhost:3000 (dev uses no basePath; prod is /rivets)
+npm run build      # static export to out/ (also creates .nojekyll)
 ```
 
 ## FAQ
