@@ -24,3 +24,8 @@ bin/
 ehthumbs.db
 Icon?
 Thumbs.db
+# Site (Next.js GitHub Pages)
+site/node_modules/
+site/.next/
+site/out/
+site/.turbo/
