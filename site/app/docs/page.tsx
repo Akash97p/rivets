@@ -165,7 +165,7 @@ export default function DocsPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className="rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">v0.1 • Early</Badge>
                 <Badge variant="secondary" className="rounded-full">Beginner friendly</Badge>
-                <Badge variant="outline" className="rounded-full bg-white">Go 1.25 • CMake 3.16+</Badge>
+                <Badge variant="outline" className="rounded-full bg-white dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-800">Go 1.25 • CMake 3.16+</Badge>
               </div>
               <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Rivets Docs</h1>
               <p className="mt-2 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
@@ -230,7 +230,7 @@ go build -o riv ./cmd/riv
                 </div>
                 <Card className="mt-3 border-amber-200 bg-amber-50/60 dark:bg-amber-950/20 dark:border-amber-900">
                   <CardContent className="pt-4 text-xs leading-relaxed">
-                    <b>Prerequisites:</b> <code className="bg-white dark:bg-zinc-900 px-1 rounded border">clang++ ≥10</code> or <code className="bg-white dark:bg-zinc-900 px-1 rounded border">g++ ≥9</code> and <code className="bg-white dark:bg-zinc-900 px-1 rounded border">cmake ≥3.16</code> (3.22+ recommended). Run <code className="bg-white px-1 rounded border">riv doctor</code> to verify. Install hints: <code className="bg-white px-1 rounded border">sudo apt install build-essential cmake clang-format clang-tidy</code> or <code className="bg-white px-1 rounded border">brew install llvm cmake</code>.
+                    <b>Prerequisites:</b> <code className="bg-white dark:bg-zinc-900 px-1 rounded border">clang++ ≥10</code> or <code className="bg-white dark:bg-zinc-900 px-1 rounded border">g++ ≥9</code> and <code className="bg-white dark:bg-zinc-900 px-1 rounded border">cmake ≥3.16</code> (3.22+ recommended). Run <code className="bg-white dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-800 px-1 rounded border">riv doctor</code> to verify. Install hints: <code className="bg-white dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-800 px-1 rounded border">sudo apt install build-essential cmake clang-format clang-tidy</code> or <code className="bg-white dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-800 px-1 rounded border">brew install llvm cmake</code>.
                   </CardContent>
                 </Card>
               </section>
