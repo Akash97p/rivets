@@ -117,7 +117,7 @@ export default function DocsPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex gap-6">
           {/* Sidebar */}
-          <aside className={`${mobileOpen ? "flex" : "hidden"} lg:flex fixed lg:sticky top-14 inset-0 lg:inset-auto z-40 lg:z-auto h-[calc(100vh-3.5rem)] w-[280px] shrink-0 flex-col border-r lg:border-0 bg-background lg:bg-transparent overflow-hidden`}>
+          <aside className={`${mobileOpen ? "flex" : "hidden"} lg:flex fixed lg:sticky top-14 lg:top-14 left-0 bottom-0 lg:left-auto lg:right-auto lg:bottom-auto z-40 lg:z-auto h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] w-[280px] shrink-0 flex-col border-r lg:border-0 bg-background lg:bg-transparent overflow-hidden lg:self-start`}>
             <div className="p-4 border-b lg:border lg:rounded-lg lg:mt-4 bg-card">
               <div className="relative">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"/>
